@@ -1,0 +1,5 @@
+# Tooling config only. The repo is a flat set of top-level packages run from the repo root
+# (python -m gates.p0, pytest), not an installable distribution.
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
