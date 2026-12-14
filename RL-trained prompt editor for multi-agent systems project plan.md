@@ -98,7 +98,7 @@ The goal of this stage is an environment you can trust: same input, same score, 
 
 **Gate P0**
 
-- [ ] CI runs green on a fresh clone with one command (`make test`). *Passes locally in a real fresh clone; the GitHub Actions run is pending until a remote exists*
+- [x] CI runs green on a fresh clone with one command (`make test`). *Passes in a real local fresh clone and on GitHub Actions (run 49240085769, commit b6781a0)*
 - [x] The same config always gives the same run id, and a one-character change gives a different one
 - [x] `related_work.md` lists every RL-trained prompt editor or reflector found. Verdict written: the idea is still new, or the contribution has been reframed. *Verdict: REFRAMED. The script checks structure only; completeness is a human call*
 

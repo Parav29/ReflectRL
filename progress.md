@@ -8,7 +8,7 @@ PromptSmith trains a small open model (Qwen 1.5B-3B) with GRPO to be the prompt 
 
 | Phase | What | Status |
 | --- | --- | --- |
-| P0 | Repo, CI, literature check | **Done.** Gate passes, including a real fresh clone running `make test`. GitHub Actions had not run yet when this was written |
+| P0 | Repo, CI, literature check | **Done.** Gate passes, including a real fresh clone running `make test`. GitHub Actions run on b6781a0 is green |
 | P1 | Sandbox and executor | **Done.** 7 checks pass (see below) |
 | P2 | MapCoder environment | Next. Waiting on the decisions listed under "Open decisions" |
 | P3 | Data and splits | Not started. Findings in `docs/data_notes.md` change its design |
@@ -44,7 +44,6 @@ Details and caveats: `docs/executor_notes.md`, `docs/data_notes.md`.
 1. **Training data source.** Proposed: draw training problems from the APPS test split, disjoint from MAS-PromptBench's dev and evaluation ids, because the train split has no real hidden tests. Which split MAS-PromptBench itself uses has not been checked. This should be settled before P2's 100-problem run, so problems that may later become test sets are not used up.
 2. **Thinking mode.** The executor runs with thinking off to limit cost. Whether MAS-PromptBench runs Qwen3.5-9B with it on is unchecked, and it affects comparability with the published numbers.
 3. **Compute.** At the measured speed, cut the reward batch and debug rounds, or move to a bigger GPU. GPU 1 here is shared and about 16 GB of it was in use by another process.
-4. **CI.** The Ubuntu user-namespace workaround in `.github/workflows/ci.yml` is untested until the first Actions run.
 
 ## Known limits
 
