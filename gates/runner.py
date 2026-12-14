@@ -35,6 +35,7 @@ def git(*args: str) -> str | None:
 
 
 def run_gate(gate_id: str, checks: list[Check], cheap_only: bool = False, report_dir: Path | None = None) -> bool:
+    commit, dirty = git("rev-parse", "HEAD"), bool(git("status", "--porcelain"))  # before the checks, which may write files
     results = []
     for c in checks:
         if cheap_only and not c.cheap:
@@ -56,8 +57,8 @@ def run_gate(gate_id: str, checks: list[Check], cheap_only: bool = False, report
         "mode": mode,  # a passing "cheap" report does not certify the gate, only a "full" one does
         "passed": passed,
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "commit": git("rev-parse", "HEAD"),
-        "dirty": bool(git("status", "--porcelain")),
+        "commit": commit,
+        "dirty": dirty,
         "checks": results,
     }
     out = report_dir or REPORT_DIR
