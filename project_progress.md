@@ -1,8 +1,16 @@
 # Progress
 
-Last updated 2026-12-14. Plan: `RL-trained prompt editor for multi-agent systems project plan.md`. Gate-by-gate log: `docs/gates.md`.
+Last updated 2026-12-14. Plan: `RL-trained prompt editor for multi-agent systems project plan.md`. Gate-by-gate log: `docs/gates.md`. Decisions: `decisions.md`.
 
 PromptSmith trains a small open model (Qwen 1.5B-3B) with GRPO to be the prompt editor inside GEPA-style optimization of a multi-agent system (MapCoder), rewarded by how much the whole system improves on held-out problems.
+
+## Done so far
+
+- Checked the plan against the literature and against this machine, then updated it.
+- Built P0: repo skeleton, config loader, gate runner, CI, literature check.
+- Built P1: code sandbox, judge, Qwen3.5-9B server script, cached client.
+- Pushed to GitHub; the first Actions run is green.
+- Settled the training data, thinking mode and run size, and saved MAS-PromptBench's 250 APPS ids in `data/mpb_apps_ids.json`.
 
 ## Where we are
 
@@ -41,7 +49,7 @@ Details and caveats: `docs/executor_notes.md`, `docs/data_notes.md`.
 
 ## Open decisions
 
-Settled on 2026-12-14 (`docs/decisions.md`): train on the APPS test split minus MAS-PromptBench's 250 ids, thinking stays off (the benchmark runs it off), smaller runs on GPU 0.
+Settled on 2026-12-14 (`decisions.md`): train on the APPS test split minus MAS-PromptBench's 250 ids, thinking stays off (the benchmark runs it off), smaller runs on GPU 0.
 
 1. **Output-token cap.** Our executor caps calls at 512 tokens and 62% hit it; the benchmark allows 32,768. Raising it slows everything, so decide at P2 once real call lengths are measured.
 2. **Compute beyond one GPU.** GPU 1 is shared (about 16 GB in use by someone else). A second free A5000 would let the executor and the editor training run side by side.

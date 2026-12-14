@@ -297,7 +297,7 @@ The test sets are opened exactly once, here, with every method's configuration a
 
 ## Benchmarks
 
-Training uses only APPS problems run through MapCoder, drawn from the APPS test split with MAS-PromptBench's 250 problem ids removed (`docs/decisions.md`). Every claim is tested on data the editor never touched: MAS-PromptBench's fixed evaluation ids, fresh LiveCodeBench problems, and multi-agent teams the editor never saw.
+Training uses only APPS problems run through MapCoder, drawn from the APPS test split with MAS-PromptBench's 250 problem ids removed (`decisions.md`). Every claim is tested on data the editor never touched: MAS-PromptBench's fixed evaluation ids, fresh LiveCodeBench problems, and multi-agent teams the editor never saw.
 
 | Split / task | System | Source | Used for |
 | --- | --- | --- | --- |
