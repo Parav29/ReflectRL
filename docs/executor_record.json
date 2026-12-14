@@ -1,0 +1,21 @@
+{
+  "batch_of_32_prompts_differing_between_identical_batches": [
+    17,
+    19
+  ],
+  "batch_mismatch_rate": 0.56,
+  "measured": "2026-12-14",
+  "model": "Qwen/Qwen3.5-9B",
+  "vllm": "0.19.1",
+  "gpu": "1x RTX A5000 24GB",
+  "max_model_len": 8192,
+  "concurrency": 32,
+  "requests": 100,
+  "max_tokens": 512,
+  "mean_prompt_tokens": 574,
+  "mean_completion_tokens": 419,
+  "truncated_at_max_tokens": 62,
+  "seconds": 62.3,
+  "calls_per_minute": 96.3,
+  "completion_tokens_per_second": 672.0
+}

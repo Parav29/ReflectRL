@@ -12,5 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # The sandbox needs unprivileged user+network namespaces, which Ubuntu 24.04 restricts. Untested until the first run.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       # `make test` is the whole gate story: venv, pytest, and every gate's cheap checks.
       - run: make test

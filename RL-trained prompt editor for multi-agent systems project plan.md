@@ -110,11 +110,11 @@ The goal of this stage is an environment you can trust: same input, same score, 
 
 **Gate P1**
 
-- [ ] 50 APPS reference solutions pass all their tests in the sandbox (proves the runner is correct)
-- [ ] 50 deliberately broken solutions fail: wrong answer, crash, infinite loop and memory blow-up are each caught and labeled correctly
-- [ ] A program that tries to open a network socket is blocked
-- [ ] The same prompt at temperature 0 gives identical output twice, and the second call is a cache hit
-- [ ] Throughput is measured and written down (calls per minute at batch 32). This number replaces the guesses in Compute
+- [x] 50 APPS reference solutions pass all their tests in the sandbox (proves the runner is correct). *The 50 come from 100 sampled problems, picked by whether the reference also passes in a plain unsandboxed subprocess; 19 of the 100 failed that control, so P3 needs a reference-verified filter (`docs/data_notes.md`)*
+- [x] 50 deliberately broken solutions fail: wrong answer, crash, infinite loop and memory blow-up are each caught and labeled correctly
+- [x] A program that tries to open a network socket is blocked
+- [x] The same prompt at temperature 0 gives identical output twice, and the second call is a cache hit. *Met for the same prompt run twice. Across batches it is not reproducible on this GPU (17–19 of 32 prompts differ between identical batches); this is recorded, not fixed (`docs/executor_notes.md`), and P2's 2-point test is where it gets judged*
+- [x] Throughput is measured and written down (calls per minute at batch 32). This number replaces the guesses in Compute. *96 calls/min; Compute section updated*
 
 **If it fails:** if the sandbox can't be made reliable in 2 days, use the execution harness that ships with APPS or LiveCodeBench instead of a custom one.
 
@@ -458,6 +458,8 @@ One 80 GB GPU (A100 or H100) is the comfortable choice. The frozen 9B executor a
 **Rough total:** about 190–280 GPU-hours, about two-thirds of it for the ladder and bake-off training runs, which each pay MapCoder's up to 11 executor calls per problem on a 9B model. On RunPod or Vast.ai that is roughly $300–700 (about ₹25,000–60,000), depending on the GPU and spot pricing. Check your college or lab cluster first.
 
 **Why one RL step fits:** 6 edits × 16 reward problems × up to 11 calls is about 1,000 executor calls, plus running the sandboxed tests. vLLM batches the calls and the tests run in parallel on the CPU. The target is 1–2 minutes per step, so 300 steps take 5–10 hours per seed. If steps run slower, cut the reward batch to 12 or set t = 2.
+
+**Measured at P1 (14 Dec 2026, replaces the guess above):** one RTX A5000 serves Qwen3.5-9B at about 96 calls/min at batch 32, and 62% of the test calls hit the 512-token cap, so real calls will be longer. A step of about 1,000 *fresh* calls would take roughly 10 minutes, not 1–2, and 300 steps about 50 hours per seed. Caching makes the true figure lower (unchanged agents and the old-prompt baseline are free); P2 will measure how much. Re-budget this section at P5. Details and caveats: `docs/executor_notes.md`.
 
 **Ways to save:**
 

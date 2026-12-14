@@ -1,4 +1,7 @@
 .venv/
+.venv-serve/
+# raw downloads (the sha256 files next to them are the record of what we fetched)
+data/raw/
 __pycache__/
 .pytest_cache/
 *.egg-info/

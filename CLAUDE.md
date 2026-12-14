@@ -18,6 +18,10 @@ RL-trained prompt editor for multi-agent systems. Full plan: `RL-trained prompt 
 - **No problem id appears in both the feedback batch and the reward batch** of a step. Executor calls go through one cached client.
 - Report negative results and failed runs.
 
+## Running the executor
+
+`bash serving/setup_serve_env.sh` once, then `bash serving/launch_executor.sh` (GPU 0, `127.0.0.1:8000`, never a public interface). vLLM is pinned to 0.19.1 because the driver is 550 (CUDA 12.4); read `docs/executor_notes.md` before changing that. The machine is shared and GPU 1 may be in use by someone else: do not touch processes you did not start, and when stopping the server match its own flag with a bracket pattern (`pkill -f -- "[-]-served-model-name executor"`), which does not match the shell running the command. Every executor call goes through `serving/client.py`; use `use_cache=False` when measuring the server itself.
+
 ## Layout
 
 Flat top-level packages run from the repo root (no install step): `common/` config loader, `gates/` phase gates, `envs/` (MapCoder env, sandbox), `prompts/mapcoder/`, `data/`, `blame/`, `editor/`, `mpb/` (MAS-PromptBench glue), `serving/`, `eval/`, `configs/` (one YAML per run), `runs/` (gitignored), `docs/`. Later phases fill the empty directories; do not add code to one before its phase.
