@@ -10,7 +10,7 @@ PromptSmith trains a small open model (Qwen 1.5B-3B) with GRPO to be the prompt 
 | --- | --- | --- |
 | P0 | Repo, CI, literature check | **Done.** Gate passes, including a real fresh clone running `make test`. GitHub Actions run on b6781a0 is green |
 | P1 | Sandbox and executor | **Done.** 7 checks pass (see below) |
-| P2 | MapCoder environment | Next. Waiting on the decisions listed under "Open decisions" |
+| P2 | MapCoder environment | Next. Decisions settled (see "Open decisions"); two smaller ones remain |
 | P3 | Data and splits | Not started. Findings in `docs/data_notes.md` change its design |
 | P4 | MAS-PromptBench harness | Not started |
 | P5 | Baselines and noise floor | Not started. This is the go/no-go for the whole project |
@@ -41,9 +41,10 @@ Details and caveats: `docs/executor_notes.md`, `docs/data_notes.md`.
 
 ## Open decisions
 
-1. **Training data source.** Proposed: draw training problems from the APPS test split, disjoint from MAS-PromptBench's dev and evaluation ids, because the train split has no real hidden tests. Which split MAS-PromptBench itself uses has not been checked. This should be settled before P2's 100-problem run, so problems that may later become test sets are not used up.
-2. **Thinking mode.** The executor runs with thinking off to limit cost. Whether MAS-PromptBench runs Qwen3.5-9B with it on is unchecked, and it affects comparability with the published numbers.
-3. **Compute.** At the measured speed, cut the reward batch and debug rounds, or move to a bigger GPU. GPU 1 here is shared and about 16 GB of it was in use by another process.
+Settled on 2026-12-14 (`docs/decisions.md`): train on the APPS test split minus MAS-PromptBench's 250 ids, thinking stays off (the benchmark runs it off), smaller runs on GPU 0.
+
+1. **Output-token cap.** Our executor caps calls at 512 tokens and 62% hit it; the benchmark allows 32,768. Raising it slows everything, so decide at P2 once real call lengths are measured.
+2. **Compute beyond one GPU.** GPU 1 is shared (about 16 GB in use by someone else). A second free A5000 would let the executor and the editor training run side by side.
 
 ## Known limits
 

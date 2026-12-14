@@ -297,11 +297,11 @@ The test sets are opened exactly once, here, with every method's configuration a
 
 ## Benchmarks
 
-Training uses only APPS training problems run through MapCoder. Every claim is tested on data the editor never touched: MAS-PromptBench's fixed evaluation ids, fresh LiveCodeBench problems, and multi-agent teams the editor never saw.
+Training uses only APPS problems run through MapCoder, drawn from the APPS test split with MAS-PromptBench's 250 problem ids removed (`docs/decisions.md`). Every claim is tested on data the editor never touched: MAS-PromptBench's fixed evaluation ids, fresh LiveCodeBench problems, and multi-agent teams the editor never saw.
 
 | Split / task | System | Source | Used for |
 | --- | --- | --- | --- |
-| Train | MapCoder | APPS train split, introductory + interview levels (\~2,000 sampled) | Feedback and reward batches during RL and GEPA |
+| Train | MapCoder | APPS **test** split, stdin problems, excluding the 250 MAS-PromptBench ids in `data/mpb_apps_ids.json` (the train split has one test per problem; see `docs/data_notes.md`) | Feedback and reward batches during RL and GEPA |
 | Dev | MapCoder | MAS-PromptBench's APPS optimization split | Picking checkpoints and hyperparameters |
 | Test A (locked) | MapCoder | MAS-PromptBench's APPS evaluation ids | Headline numbers, comparable with the paper |
 | Test B (locked) | MapCoder | LiveCodeBench problems released after Qwen3.5-9B's training cutoff | Checks the gains aren't from memorized problems |
