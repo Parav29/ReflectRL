@@ -1,6 +1,8 @@
 # Progress
 
-Last updated 2026-12-14. Plan: `RL-trained prompt editor for multi-agent systems project plan.md`. Gate-by-gate log: `docs/gates.md`. Decisions: `decisions.md`.
+> **21 Dec 2026.** Plan `plan.md`: 3-agent HotpotQA team, Qwen2.5-3B executor, Qwen2.5-1.5B editor, no-RL baseline vs six RL policies, transfer. Q0-Q2 passed; Q3 (blame, B1) rerunning on Kaggle with luck-corrected blame, then Q4. Current state and results: `README.md`. Everything below describes the MapCoder build, now unused.
+
+Last updated 2026-12-14 (evening). Plan: `RL-trained prompt editor for multi-agent systems project plan.md`. Gate-by-gate log: `docs/gates.md`. Decisions: `decisions.md`.
 
 PromptSmith trains a small open model (Qwen 1.5B-3B) with GRPO to be the prompt editor inside GEPA-style optimization of a multi-agent system (MapCoder), rewarded by how much the whole system improves on held-out problems.
 
@@ -16,17 +18,18 @@ PromptSmith trains a small open model (Qwen 1.5B-3B) with GRPO to be the prompt 
 
 | Phase | What | Status |
 | --- | --- | --- |
-| P0 | Repo, CI, literature check | **Done.** Gate passes, including a real fresh clone running `make test`. GitHub Actions run on b6781a0 is green |
-| P1 | Sandbox and executor | **Done.** 7 checks pass (see below) |
-| P2 | MapCoder environment | Next. Decisions settled (see "Open decisions"); two smaller ones remain |
-| P3 | Data and splits | Not started. Findings in `docs/data_notes.md` change its design |
-| P4 | MAS-PromptBench harness | Not started |
-| P5 | Baselines and noise floor | Not started. This is the go/no-go for the whole project |
-| P6-P8 | Reward, blame, RL plumbing | Not started |
-| P9-P12 | Training ladder and algorithm bake-off | Not started |
-| P13-P14 | Final benchmark, write-up and release | Not started |
+| P0 | Repo, CI, literature check | **Done.** Gate passes |
+| P1 | Sandbox and executor | **Done** on the A5000. On Colab's T4 the executor is the 4-bit AWQ model (`decisions.md`); P1's full gate not rerun there |
+| P2 | MapCoder environment | **Built, gate running.** Env, vendored original, 5 prompt files (byte-identical to the original), lenient XML fallback, 2,048-token cap. Cheap gate passes; the full gate keeps being cut off by free Colab sessions (about an hour each) and now resumes |
+| P3 | Data and splits | **Built, waiting on data.** Splits, 10-gram overlap filter, reference check (running on Colab, resumable), frozen hashes, gate. **Blocked:** Test B is empty (LiveCodeBench ends April 2025; Qwen3.5-9B came out March 2026) |
+| P4 | MAS-PromptBench harness | **Glue built:** MapCoder adapter for their bridge, `promptsmith` stub method, launcher that registers both at run time (`mpb/`), pinned fetch script. Not run yet. **Blocked:** the published GEPA rerun needs a reflection model. Their protocol scores on its test split (= our locked Test A), so the stub-equals-R0 check must run on validation ids |
+| P5 | Baselines and noise floor | Tools built: noise floor (`eval/noise.py`), optimization loop for any editor (`editor/optimize.py`), stats (`eval/stats.py`). Needs P2-P4 |
+| P6 | Reward and editor I/O | **Built.** Reward, editor template, parser, disjoint batches; unit-tested. Model-backed checks need P5 numbers |
+| P7 | Blame | **Built.** Oracle swap with pluggable oracles. Needs an oracle model to mean anything |
+| P8 | RL plumbing | **Built.** TRL GRPO wired to the env; trains, checkpoints and resumes on a tiny CPU model. Overfit config ready (`configs/editor_overfit.yaml`); needs Kaggle (token pending) |
+| P9-P14 | Training, bake-off, final benchmark, write-up | Not started |
 
-62 tests pass. `make test` runs them and every gate's cheap checks, and CI runs exactly that.
+About 100 tests; the sandbox ones need Linux (Colab or CI). `make test` runs them and every gate's cheap checks, and CI runs exactly that.
 
 ## What exists
 
@@ -52,7 +55,7 @@ Details and caveats: `docs/executor_notes.md`, `docs/data_notes.md`.
 Settled on 2026-12-14 (`decisions.md`): train on the APPS test split minus MAS-PromptBench's 250 ids, thinking stays off (the benchmark runs it off), smaller runs on GPU 0.
 
 1. **Output-token cap.** Our executor caps calls at 512 tokens and 62% hit it; the benchmark allows 32,768. Raising it slows everything, so decide at P2 once real call lengths are measured.
-2. **Compute beyond one GPU.** GPU 1 is shared (about 16 GB in use by someone else). A second free A5000 would let the executor and the editor training run side by side.
+2. **Compute.** Settled 2026-12-14: free T4s only, Colab for development and evaluation, Kaggle (2x T4) for training, with a scaled-down plan (`decisions.md`).
 
 ## Known limits
 

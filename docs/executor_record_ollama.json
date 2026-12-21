@@ -1,0 +1,32 @@
+{
+  "backend": "ollama",
+  "url": "http://127.0.0.1:11434/v1",
+  "answers": [
+    "Paris",
+    "Stephen King",
+    "United States",
+    "polonium",
+    "Indian Ocean",
+    "Richard Nixon",
+    "Portuguese",
+    "Mars; two",
+    "Wolfgang Amadeus Mozart; Salzburg",
+    "Chicago",
+    "Leonardo da Vinci; Louvre Museum",
+    "Nile River",
+    "Tennis",
+    "Apple Inc., with Steve Jobs.",
+    "1989",
+    "Himalayas",
+    "Alexander Fleming",
+    "Japanese yen",
+    "Arthur Conan Doyle",
+    "Portuguese"
+  ],
+  "batched_mismatch": 0,
+  "qa_shaped_calls": 4,
+  "seconds": 21.3,
+  "mean_prompt_tokens": 3171,
+  "mean_completion_tokens": 53,
+  "seconds_per_call": 5.3
+}

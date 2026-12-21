@@ -1,0 +1,33 @@
+{
+  "backend": "vllm",
+  "url": "http://127.0.0.1:8000/v1",
+  "answers": [
+    "Paris, France.",
+    "Stephen King wrote the novel upon which 'The Shawshank Redemption' is adapted.",
+    "Born in Washington, USA, Bill Gates founded Microsoft alongside Paul Allen.",
+    "Pol.",
+    "Indian Ocean",
+    "Richard Nixon",
+    "Brazilian Portuguese.",
+    "Mars; two moons.",
+    "Wolfgang Amadeus Mozart, bornin Salzburg.",
+    "Buffalo, New York.",
+    "Leonardo da Vinci; Louvre Museum.",
+    "Nile River.",
+    "Tennis.",
+    "Apple Inc., Steve Jobs and Stephen Wozniak founded it.",
+    "1989.",
+    "Tibetan Plateau.",
+    "Alexander Fleming discovered penicillin.",
+    "Kuwaiti dinar.",
+    "Arthur Conan Doyle created Sherlock Holmes.",
+    "Portuguese."
+  ],
+  "batched_mismatch": 0,
+  "qa_shaped_calls": 4,
+  "seconds": 4.0,
+  "mean_prompt_tokens": 3171,
+  "mean_completion_tokens": 30,
+  "seconds_per_call": 1.0,
+  "agree_with_other_backend": 19
+}

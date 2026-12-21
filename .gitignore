@@ -9,3 +9,6 @@ __pycache__/
 wandb/
 # logs, trajectories, checkpoints, gate reports
 runs/
+# resumable progress of `python -m data.splits verify` (the result, verified_train_ids.json, is committed)
+data/splits/verify_progress.jsonl
+third_party/

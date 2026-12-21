@@ -1,0 +1,290 @@
+{
+  "http://127.0.0.1:8000/v1": {
+    "base_f1": 0.3187604493403726,
+    "edits": {
+      "hand:answerer_a": {
+        "agent": "answerer",
+        "gain": -0.0024,
+        "ci_bonferroni": [
+          -0.0491,
+          0.0417
+        ],
+        "se": 0.016,
+        "changed": 53,
+        "by_type": {
+          "bridge": -0.004,
+          "comparison": 0.003
+        },
+        "significant": false
+      },
+      "hand:answerer_b": {
+        "agent": "answerer",
+        "gain": -0.0156,
+        "ci_bonferroni": [
+          -0.0764,
+          0.044
+        ],
+        "se": 0.0207,
+        "changed": 67,
+        "by_type": {
+          "bridge": -0.025,
+          "comparison": 0.017
+        },
+        "significant": false
+      },
+      "hand:decomposer": {
+        "agent": "decomposer",
+        "gain": 0.0001,
+        "ci_bonferroni": [
+          -0.0591,
+          0.0596
+        ],
+        "se": 0.0203,
+        "changed": 71,
+        "by_type": {
+          "bridge": -0.02,
+          "comparison": 0.073
+        },
+        "significant": false
+      },
+      "hand:decomposer_b": {
+        "agent": "decomposer",
+        "gain": 0.0081,
+        "ci_bonferroni": [
+          -0.0537,
+          0.0675
+        ],
+        "se": 0.0207,
+        "changed": 69,
+        "by_type": {
+          "bridge": -0.007,
+          "comparison": 0.062
+        },
+        "significant": false
+      },
+      "hand:selector_a": {
+        "agent": "selector",
+        "gain": -0.0111,
+        "ci_bonferroni": [
+          -0.0699,
+          0.0452
+        ],
+        "se": 0.0198,
+        "changed": 61,
+        "by_type": {
+          "bridge": -0.024,
+          "comparison": 0.034
+        },
+        "significant": false
+      },
+      "hand:selector_b": {
+        "agent": "selector",
+        "gain": -0.0071,
+        "ci_bonferroni": [
+          -0.0609,
+          0.0465
+        ],
+        "se": 0.0187,
+        "changed": 61,
+        "by_type": {
+          "bridge": -0.011,
+          "comparison": 0.008
+        },
+        "significant": false
+      },
+      "editor:decomposer_0": {
+        "agent": "decomposer",
+        "gain": -0.0253,
+        "ci_bonferroni": [
+          -0.0891,
+          0.0352
+        ],
+        "se": 0.0215,
+        "changed": 80,
+        "by_type": {
+          "bridge": -0.018,
+          "comparison": -0.05
+        },
+        "significant": false
+      },
+      "editor:decomposer_1": {
+        "agent": "decomposer",
+        "gain": 0.0018,
+        "ci_bonferroni": [
+          -0.0511,
+          0.0564
+        ],
+        "se": 0.0187,
+        "changed": 63,
+        "by_type": {
+          "bridge": -0.013,
+          "comparison": 0.054
+        },
+        "significant": false
+      },
+      "editor:selector_0": {
+        "agent": "selector",
+        "gain": -0.0043,
+        "ci_bonferroni": [
+          -0.0553,
+          0.047
+        ],
+        "se": 0.0177,
+        "changed": 59,
+        "by_type": {
+          "bridge": -0.016,
+          "comparison": 0.039
+        },
+        "significant": false
+      }
+    },
+    "gain_sd_across_edits": 0.0095,
+    "mean_se": 0.0193,
+    "signal": false,
+    "spread": false
+  },
+  "http://127.0.0.1:8001/v1": {
+    "base_f1": 0.43003896430367017,
+    "edits": {
+      "hand:answerer_a": {
+        "agent": "answerer",
+        "gain": -0.1758,
+        "ci_bonferroni": [
+          -0.2457,
+          -0.1076
+        ],
+        "se": 0.0238,
+        "changed": 86,
+        "by_type": {
+          "bridge": -0.166,
+          "comparison": -0.21
+        },
+        "significant": true
+      },
+      "hand:answerer_b": {
+        "agent": "answerer",
+        "gain": -0.0768,
+        "ci_bonferroni": [
+          -0.1355,
+          -0.0206
+        ],
+        "se": 0.0207,
+        "changed": 71,
+        "by_type": {
+          "bridge": -0.091,
+          "comparison": -0.025
+        },
+        "significant": true
+      },
+      "hand:decomposer": {
+        "agent": "decomposer",
+        "gain": -0.0003,
+        "ci_bonferroni": [
+          -0.0576,
+          0.0607
+        ],
+        "se": 0.0211,
+        "changed": 64,
+        "by_type": {
+          "bridge": 0.015,
+          "comparison": -0.056
+        },
+        "significant": false
+      },
+      "hand:decomposer_b": {
+        "agent": "decomposer",
+        "gain": -0.0232,
+        "ci_bonferroni": [
+          -0.0875,
+          0.0407
+        ],
+        "se": 0.0223,
+        "changed": 66,
+        "by_type": {
+          "bridge": 0.001,
+          "comparison": -0.111
+        },
+        "significant": false
+      },
+      "hand:selector_a": {
+        "agent": "selector",
+        "gain": -0.0097,
+        "ci_bonferroni": [
+          -0.0662,
+          0.0461
+        ],
+        "se": 0.0197,
+        "changed": 50,
+        "by_type": {
+          "bridge": -0.011,
+          "comparison": -0.005
+        },
+        "significant": false
+      },
+      "hand:selector_b": {
+        "agent": "selector",
+        "gain": -0.0018,
+        "ci_bonferroni": [
+          -0.0538,
+          0.0443
+        ],
+        "se": 0.0168,
+        "changed": 36,
+        "by_type": {
+          "bridge": 0.01,
+          "comparison": -0.046
+        },
+        "significant": false
+      },
+      "editor:decomposer_0": {
+        "agent": "decomposer",
+        "gain": -0.028,
+        "ci_bonferroni": [
+          -0.0929,
+          0.0381
+        ],
+        "se": 0.0223,
+        "changed": 67,
+        "by_type": {
+          "bridge": -0.019,
+          "comparison": -0.061
+        },
+        "significant": false
+      },
+      "editor:decomposer_1": {
+        "agent": "decomposer",
+        "gain": 0.013,
+        "ci_bonferroni": [
+          -0.0432,
+          0.0682
+        ],
+        "se": 0.0198,
+        "changed": 54,
+        "by_type": {
+          "bridge": 0.001,
+          "comparison": 0.057
+        },
+        "significant": false
+      },
+      "editor:selector_0": {
+        "agent": "selector",
+        "gain": -0.0009,
+        "ci_bonferroni": [
+          -0.0538,
+          0.052
+        ],
+        "se": 0.019,
+        "changed": 48,
+        "by_type": {
+          "bridge": 0.001,
+          "comparison": -0.008
+        },
+        "significant": false
+      }
+    },
+    "gain_sd_across_edits": 0.0559,
+    "mean_se": 0.0206,
+    "signal": false,
+    "spread": true
+  }
+}

@@ -1,0 +1,3 @@
+# The untrained editor on the Mac (Qwen2.5-1.5B-Instruct fp16), named "editor" like the vLLM editor server.
+FROM qwen2.5:1.5b-instruct-fp16
+PARAMETER num_ctx 8192

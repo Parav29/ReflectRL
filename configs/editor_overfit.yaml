@@ -1,0 +1,32 @@
+# P8 overfit test: on 4 fixed training problems for 50 steps the reward must rise clearly; if the loop cannot overfit a tiny set,
+# something is broken (check the reward sign, the advantages, and whether the LoRA weights change, in that order).
+# Free-T4 scale-down (decisions.md 2026-12-14): 1.5B editor in 4-bit with LoRA, fp16 (T4 has no bf16). Runs on Kaggle GPU 1.
+name: editor-overfit
+seed: 0
+executor:
+  model: QuantTrio/Qwen3.5-9B-AWQ
+  base_url: http://127.0.0.1:8000/v1
+editor:
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  load_in_4bit: true
+  fp16: true
+  gradient_checkpointing: true
+  lora_rank: 32
+  lora_alpha: 64
+  learning_rate: 1e-5
+  kl_coef: 0.02
+  loss_type: grpo
+  num_generations: 6
+  max_completion_length: 1536
+  temperature: 1.0
+train:
+  steps: 50
+  save_steps: 5
+  feedback: 2
+  reward_batch: 2
+  reset_every: 50
+  problem_ids: []  # filled with 4 ids from data/splits/train.json once the splits are frozen (P3)
+reward:
+  reg: 0.5
+  len: 0.001
+  fmt: 1.0

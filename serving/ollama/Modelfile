@@ -1,0 +1,4 @@
+# Executor on the Mac: same fp16 weights vLLM serves on Kaggle (Qwen/Qwen2.5-3B-Instruct), named "executor" like the vLLM server.
+FROM qwen2.5:3b-instruct-fp16
+# HotpotQA prompts are ~2.5k tokens; Ollama's default context would silently truncate them.
+PARAMETER num_ctx 8192

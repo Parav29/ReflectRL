@@ -1,0 +1,32 @@
+# Q4 overfit test: can GRPO make the editor better on 16 fixed training questions? Every edit is made against the original prompts
+# (reset_every 1), so a rising reward means the editor improved, not the prompt state. If it cannot overfit, something is broken:
+# check the reward sign, the advantages, and whether the LoRA weights change, in that order.
+# Kaggle 2x T4: executor (Qwen2.5-3B) on GPU 0, the editor trains on GPU 1 in 4-bit with LoRA, fp16 (T4 has no bf16).
+name: qa-grpo-overfit
+seed: 0
+executor:
+  model: Qwen/Qwen2.5-3B-Instruct
+  base_url: http://127.0.0.1:8000/v1
+editor:
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  load_in_4bit: true
+  fp16: true
+  gradient_checkpointing: true
+  lora_rank: 32
+  lora_alpha: 64
+  learning_rate: 5e-5     # higher than a real run: this only has to show that learning happens
+  kl_coef: 0.02
+  loss_type: grpo
+  num_generations: 6
+  max_completion_length: 768
+  temperature: 1.0
+train:
+  steps: 40
+  save_steps: 10
+  feedback: 4
+  reward_batch: 12
+  reset_every: 1
+  workers: 128
+  problem_ids: ["5a7ddfc55542995f4f4022e9", "5ab2c418554299545a2cfa67", "5ab925c755429919ba4e23d6", "5abdf12255429976d4830a2f", "5adcdc6c5542992c1e3a2437", "5ae2c4d75542991a06ce98d0", "5a776bc855429966f1a36d3a", "5abba8545542993f40c73b72", "5a909a1a55429916514e7506", "5abb4b4a5542993f40c73aea", "5a87c19a5542994846c1cde6", "5ae7edee554299540e5a56ad", "5a84d4555542992a431d1aac", "5abd81ff5542993062266cb3", "5a8de02b554299068b959e13", "5a8dee2455429917b4a5bce1"]
+reward:
+  len_factor: 4.0

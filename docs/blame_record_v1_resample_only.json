@@ -1,0 +1,33 @@
+{
+  "executor_url": "http://127.0.0.1:8000/v1",
+  "n": 20,
+  "faults": {
+    "decomposer": {
+      "failed": 11,
+      "scores": {
+        "decomposer": 0.18181818181818182,
+        "selector": 0.0,
+        "answerer": 0.0
+      },
+      "target": "decomposer"
+    },
+    "selector": {
+      "failed": 15,
+      "scores": {
+        "decomposer": 0.06666666666666667,
+        "selector": 0.3333333333333333,
+        "answerer": 0.06666666666666667
+      },
+      "target": "selector"
+    },
+    "answerer": {
+      "failed": 13,
+      "scores": {
+        "decomposer": 0.23076923076923078,
+        "selector": 0.07692307692307693,
+        "answerer": 0.15384615384615385
+      },
+      "target": "decomposer"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "executor_url": "http://127.0.0.1:8000/v1",
+  "base_dev100": {
+    "f1": 0.293,
+    "em": 0.23,
+    "sp_f1": 0.3
+  },
+  "seconds_per_question_uncached_upper_bound": 1.0,
+  "uncached_rerun_answer_mismatch_of_20": 0,
+  "sd_of_mean_f1_over_24_questions": 0.083,
+  "hand_edit_decomposer": {
+    "n": 300,
+    "f1_gain": 0.0,
+    "ci95": [
+      -0.039,
+      0.04
+    ],
+    "questions_changed": 71,
+    "up": 36,
+    "down": 35,
+    "edit_f1": 0.319,
+    "per_question_diff_sd": 0.351,
+    "paired_se_by_batch": {
+      "24": 0.072,
+      "48": 0.051,
+      "96": 0.036,
+      "192": 0.025
+    }
+  },
+  "base_dev300": {
+    "f1": 0.319,
+    "em": 0.23,
+    "sp_f1": 0.281
+  }
+}

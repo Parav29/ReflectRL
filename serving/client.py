@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -16,7 +17,11 @@ from pathlib import Path
 
 import requests
 
-DEFAULT_CACHE = Path(__file__).resolve().parent.parent / "runs" / "cache" / "llm.sqlite"
+CACHE_DIR = Path(__file__).resolve().parent.parent / "runs" / "cache"
+# Default cache file: runs/cache/llm-<port>-<weights>.sqlite. The cache key holds the request, whose "model" is only the served name
+# ("executor"), so the file is per server and per the weights actually behind that name: swapping the 1.5B for the 3B, or Ollama for
+# vLLM, can never serve one model's answers as another's.
+DEFAULT_CACHE = "per-server"
 
 
 class LLMError(RuntimeError):
@@ -43,12 +48,31 @@ class LLMClient:
     ):
         self.base_url, self.model, self.timeout, self.retries = base_url.rstrip("/"), model, timeout, retries
         self.hits = self.misses = 0
+        if cache_path == DEFAULT_CACHE:
+            port = self.base_url.rsplit(":", 1)[-1].split("/")[0]
+            cache_path = CACHE_DIR / f"llm-{port}-{self.weights()}.sqlite"
         self.cache_path = Path(cache_path) if cache_path else None
         if self.cache_path:
             self.cache_path.parent.mkdir(parents=True, exist_ok=True)
             with self._db() as db:
                 db.execute("PRAGMA journal_mode=WAL")
                 db.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, request TEXT, response TEXT, created REAL)")
+
+    def weights(self) -> str:
+        """What the server really serves under self.model: vLLM's model root (the HF id), or Ollama's family-size-quantization."""
+        try:
+            entries = requests.get(f"{self.base_url}/models", timeout=30).json()["data"]
+            entry = next(e for e in entries if e["id"] == self.model or e["id"].startswith(self.model + ":"))
+            if entry.get("root") and entry["root"] != entry["id"]:
+                tag = entry["root"]
+            else:  # Ollama: /v1/models names the alias only; /api/show has the weights
+                host = self.base_url.removesuffix("/v1")
+                d = requests.post(f"{host}/api/show", json={"model": entry["id"]}, timeout=30).json()["details"]
+                tag = f"{d['family']}-{d['parameter_size']}-{d['quantization_level']}"
+        except Exception as e:
+            raise LLMError(f"cannot tell which model {self.base_url} serves as {self.model!r} ({e}); "
+                           "start the server first, or pass cache_path explicitly or None") from e
+        return re.sub(r"[^A-Za-z0-9.-]+", "_", tag)
 
     def _db(self) -> sqlite3.Connection:
         return sqlite3.connect(self.cache_path, timeout=60)

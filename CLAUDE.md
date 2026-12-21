@@ -1,10 +1,10 @@
 # PromptSmith
 
-RL-trained prompt editor for multi-agent systems. Full plan: `RL-trained prompt editor for multi-agent systems project plan.md`. Read the phase you are on before you start it.
+RL-trained prompt editor for multi-agent systems. Current plan: `plan.md` (multi-hop QA team, phases Q0-Q8, gates `gates.qN`). The old MapCoder plan (`RL-trained prompt editor for multi-agent systems project plan.md`, P0-P14) is superseded; its code stays, unused. Read the phase you are on before you start it.
 
 ## How work proceeds
 
-- The build is 15 phases, P0 to P14. Each ends at a gate: `python -m gates.pN` writes `runs/gates/pN.json` and exits non-zero on any red check. A gate is passed only when the script says so.
+- Each phase ends at a gate: `python -m gates.qN` (old phases: `gates.pN`) writes a JSON report under `runs/gates/` and exits non-zero on any red check. A gate is passed only when the script says so.
 - Red means stay. Fix a failed check inside the same phase; do not start the next phase on a red gate.
 - Log every gate result, failures too, as one line in `docs/gates.md`.
 - If a gate is still red after 1.5x its planned time, stop and use the phase's fallback from the plan.

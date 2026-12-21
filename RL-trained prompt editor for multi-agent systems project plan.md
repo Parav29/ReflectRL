@@ -1,5 +1,7 @@
 # RL-trained prompt editor for multi-agent systems: project plan
 
+> **Superseded on 20 Dec 2026 by `plan.md`** (multi-hop QA team, small executor). Kept for the record.
+
 Dec 13, 2026 · @Neeraj Solanki
 
 *Revised 14 Dec 2026 after the P0 literature check (`docs/related_work.md`): the novelty claim is reframed as a combination, transfer is a co-headline, the bake-off starts at four methods, and the "lower cost" resume claim is dropped.*

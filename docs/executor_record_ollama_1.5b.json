@@ -1,0 +1,32 @@
+{
+  "backend": "ollama",
+  "url": "http://127.0.0.1:11434/v1",
+  "answers": [
+    "Paris, France.",
+    "Stephen King wrote the novel upon which 'The Shawshank Redemption' is adapted.",
+    "Born in Washington, USA.",
+    "Pol.",
+    "Indian Ocean",
+    "Richard Nixon",
+    "Brazilian Portuguese.",
+    "Mars; two moons.",
+    "Wolfgang Amadeus Mozart, bornin Salzburg.",
+    "Buffalo, New York.",
+    "Leonardo da Vinci; Louvre Museum.",
+    "Nile River.",
+    "Tennis.",
+    "Apple Inc., Steve Jobs and Stephen Wozniak founded it.",
+    "1989.",
+    "Tibetan Plateau.",
+    "Alexander Fleming discovered penicillin.",
+    "Kuwaiti dinar.",
+    "Arthur Conan Doyle created Sherlock Holmes.",
+    "Portuguese."
+  ],
+  "batched_mismatch": 0,
+  "qa_shaped_calls": 4,
+  "seconds": 14.0,
+  "mean_prompt_tokens": 3171,
+  "mean_completion_tokens": 74,
+  "seconds_per_call": 3.5
+}

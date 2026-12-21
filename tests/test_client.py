@@ -109,3 +109,18 @@ def test_server_errors_raise_and_are_not_cached(tmp_path):
         assert not c.chat(ask("hi")).cached
     finally:
         f.close()
+
+
+def test_default_cache_is_per_served_weights(tmp_path, monkeypatch):
+    """Same served name, different weights behind it: different cache files, so answers never cross over."""
+    import serving.client as sc
+
+    monkeypatch.setattr(sc, "CACHE_DIR", tmp_path)
+    for root in ("Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-3B-Instruct"):
+        monkeypatch.setattr(sc.requests, "get", lambda *a, root=root, **k: type("R", (), {"json": lambda self: {"data": [{"id": "executor", "root": root}]}})())
+        assert sc.LLMClient(base_url="http://127.0.0.1:8000/v1").cache_path.name == f"llm-8000-{root.replace('/', '_')}.sqlite"
+
+
+def test_default_cache_refuses_when_the_server_is_unknown():
+    with pytest.raises(LLMError, match="cannot tell which model"):
+        LLMClient(base_url="http://127.0.0.1:9/v1")

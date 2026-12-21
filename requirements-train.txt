@@ -1,0 +1,7 @@
+# Editor training (Q4+, Kaggle GPU 1). Lower bounds only until Q4's first green run; then pinned to what it installed (docs/gates.md).
+-r requirements-dev.txt
+trl>=0.20          # loss_type dr_grpo/dapo and importance_sampling_level (GSPO) arrived by 0.20
+peft>=0.13
+datasets>=3
+accelerate>=1.0
+bitsandbytes>=0.45; sys_platform == "linux"

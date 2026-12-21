@@ -16,9 +16,9 @@ $(VENV)/.stamp: requirements-dev.txt
 	$(BIN)/pip install -q -r requirements-dev.txt
 	touch $@
 
-# Old gates keep running: any gates/pN.py that exists must still pass its cheap checks.
+# Old gates keep running: any gates/pN.py or gates/qN.py that exists must still pass its cheap checks.
 gates-cheap: setup
-	@for g in gates/p*.py; do \
+	@for g in gates/p*.py gates/q*.py; do \
 		$(BIN)/python -m gates.$$(basename $$g .py) --cheap || exit 1; \
 	done
 

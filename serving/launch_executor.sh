@@ -12,10 +12,12 @@ cd "$(dirname "$0")/.."
 
 export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 THINK=false
+MODEL="${EXECUTOR_MODEL:-Qwen/Qwen3.5-9B}"
+MM=(); [[ "$MODEL" == *Qwen3.5* ]] && MM=(--limit-mm-per-prompt '{"image": 0, "video": 0}')  # text-only models reject it
 [ "${ENABLE_THINKING:-0}" = "1" ] && THINK=true
 
-exec .venv-serve/bin/vllm serve "${EXECUTOR_MODEL:-Qwen/Qwen3.5-9B}" \
-  --served-model-name executor \
+exec .venv-serve/bin/vllm serve "$MODEL" \
+  --served-model-name "${SERVED_NAME:-executor}" \
   --host 127.0.0.1 --port "${PORT:-8000}" \
   --dtype bfloat16 \
   --max-model-len "${MAX_MODEL_LEN:-8192}" \
@@ -23,5 +25,5 @@ exec .venv-serve/bin/vllm serve "${EXECUTOR_MODEL:-Qwen/Qwen3.5-9B}" \
   --max-num-seqs "${MAX_NUM_SEQS:-32}" \
   --seed 0 \
   --default-chat-template-kwargs "{\"enable_thinking\": $THINK}" \
-  --limit-mm-per-prompt '{"image": 0, "video": 0}' \
+  "${MM[@]}" \
   ${EXTRA_ARGS:-}  # e.g. EXTRA_ARGS="--no-enable-prefix-caching"; env vars such as VLLM_BATCH_INVARIANT pass straight through

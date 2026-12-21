@@ -10,5 +10,5 @@ dest=data/raw/apps
 mkdir -p "$dest"
 for split in train test; do
   [ -s "$dest/$split.jsonl" ] || curl -fL --retry 3 -o "$dest/$split.jsonl" "https://huggingface.co/datasets/codeparrot/apps/resolve/main/$split.jsonl"
-  sha256sum "$dest/$split.jsonl" | tee "$dest/$split.jsonl.sha256"
+  (command -v sha256sum >/dev/null && sha256sum "$dest/$split.jsonl" || shasum -a 256 "$dest/$split.jsonl") | tee "$dest/$split.jsonl.sha256"
 done
