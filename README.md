@@ -36,7 +36,7 @@ All on 300 HotpotQA dev questions, Kaggle T4, temperature 0.
 | What | Number |
 | --- | --- |
 | B0, original prompts (3B executor) | F1 **0.433**, EM 0.343, supporting-sentence F1 0.428 |
-| B1, untrained editor, 2,000 rollouts | F1 0.433 -> **0.436**, 1 of 22 edits accepted |
+| B1, untrained editor, 2,000 rollouts, agents in turn | F1 0.433 -> **0.436**, 1 of 24 edits accepted |
 | A prompt edit's footprint | changes 20-25% of answers, in both directions |
 | 1.5B executor | edits made no difference beyond noise: dropped for the 3B |
 | 3B executor, 9 hand/editor edits | edits differ beyond noise; the only significant ones are harmful (-0.18, -0.08) |
@@ -50,8 +50,8 @@ Negative results and failed gates are kept: `docs/gates.md`.
 | Q0 | Re-scope from MapCoder to the QA team | done |
 | Q1 | Executor on the Mac (Ollama) and Kaggle (vLLM) | passed on both |
 | Q2 | Team, data, scoring; is there a learnable signal? | passed (after moving to the 3B) |
-| Q3 | Blame (which agent to edit) and B1 | rerunning: blame was fooled by upstream luck, now corrected |
-| Q4 | RL plumbing: overfit 16 questions, kill and resume | built; runs after Q3 |
+| Q3 | Blame (which agent to edit) and B1 | passed; agents are edited in turn, blame is a Q6 ablation (the 3B ignores harmful Decomposer/Selector prompts, so blame is only testable on the Answerer) |
+| Q4 | RL plumbing: overfit 16 questions, kill and resume | running on Kaggle |
 | Q5 | Policy bake-off P1-P6 | code ready for all six |
 | Q6-Q8 | Ablations, transfer, test set and write-up | not started |
 
