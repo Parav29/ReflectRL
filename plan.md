@@ -42,11 +42,8 @@ One step: run the current prompts on a feedback batch (8), pick an agent, sample
 the editor never sees. Reward = F1 gain over the current prompt − regression penalty − length penalty − format penalty (`editor/reward.py`).
 Batches are disjoint (`draw_batches`). Accepted edits update the prompt state; reset to the originals every 50 steps.
 
-**Choosing the agent (blame, no frontier oracle):**
-- Selector: swap in the gold supporting sentences; a fix blames the Selector.
-- Decomposer and Answerer: resample that agent (k = 4, temperature 0.7) with everything upstream fixed; the share of failures some resample fixes
-  is its blame. Upstream calls come from cache.
-- Ablation: random agent instead.
+**Choosing the agent:** round robin in B1 and all RL runs (decisions.md 2026-12-21). Blame (`blame/qa.py`: resample an agent from a
+neutral prompt vs from its current prompt; the difference is the part of the fix owed to the prompt) is an ablation at Q6.
 
 ## Baselines and RL policies
 

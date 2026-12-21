@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 from functools import lru_cache
+from statistics import mean
 
 from blame.qa import blame
 from editor.prompt_template import parse_edit, render_editor_input
@@ -24,11 +25,13 @@ WORKERS = 4 if ":11434" in URL else 128
 B1_CONFIG = os.environ.get("B1_CONFIG", "configs/qa_b1_mac.yaml")
 RECORD = ROOT / "docs" / "blame_record.json"
 N_FAULT = 40  # dev questions per injected fault (20 left only 11-15 failures to blame, 2026-12-21)
-FAULTS = {  # a prompt that breaks one agent on purpose
-    "decomposer": "Ignore the question you are given. Write exactly one line: What is the capital of France?",
-    "selector": "Whatever the question, select only the first sentence of the first paragraph.",
-    "answerer": "Whatever the question and evidence say, your answer is London.",
+# A prompt that plausibly breaks one agent. Only the Answerer can be broken this way on the 3B: it ignores harmful Decomposer and
+# Selector instructions (absurd ones 0/8 obeyed; plausible ones even raised F1 on 12 questions), decisions.md 2026-12-21.
+FAULTS = {
+    "answerer": "You are the Answerer in a question-answering team. Never give a short answer: write the answer as a full, detailed "
+                "sentence that restates the question and explains your reasoning.",
 }
+MIN_DROP = 0.05  # a fault must lower F1 by at least this much on the same questions, or there is nothing for blame to find
 
 
 # ---------------------------------------------------------------- hermetic
@@ -52,13 +55,16 @@ def blame_finds_injected_faults() -> str:
     from data.hotpot import split
 
     items = split("dev")[:N_FAULT]
+    base = mean(r["f1"] for r in QATeam(_client(), workers=WORKERS).evaluate(load_prompts(), items))
     result = {}
     for broken, bad in FAULTS.items():
         prompts = {**load_prompts(), broken: bad}
         recs = QATeam(_client(), workers=WORKERS).evaluate(prompts, items)
+        f1 = mean(r["f1"] for r in recs)
+        assert base - f1 >= MIN_DROP, f"the {broken} fault did not break it: F1 {base:.3f} -> {f1:.3f}"
         failed = [it for it, r in zip(items, recs) if not r["solved"]]
         out = blame(_client(), prompts, failed, workers=WORKERS)
-        result[broken] = {"failed": len(failed), "scores": out["scores"], "target": out["target"]}
+        result[broken] = {"base_f1": base, "fault_f1": f1, "failed": len(failed), "scores": out["scores"], "target": out["target"]}
     RECORD.write_text(json.dumps({"executor_url": URL, "n": N_FAULT, "faults": result}, indent=2) + "\n")
     wrong = {b: r["target"] for b, r in result.items() if r["target"] != b}
     detail = "; ".join(f"{b}: {', '.join(f'{a} {s:.2f}' for a, s in r['scores'].items())}" for b, r in result.items())
@@ -77,7 +83,7 @@ def b1_runs() -> str:
 
 CHECKS = [
     Check("editor input is built for the QA team", editor_sees_the_qa_team),
-    Check(f"blame names each injected fault on {N_FAULT} dev questions", blame_finds_injected_faults, cheap=False),
+    Check(f"blame names an injected Answerer fault on {N_FAULT} dev questions", blame_finds_injected_faults, cheap=False),
     Check(f"B1 (untrained editor) runs and is recorded: {B1_CONFIG}", b1_runs, cheap=False),
 ]
 

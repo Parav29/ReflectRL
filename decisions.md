@@ -122,3 +122,12 @@ only significant edits are harmful (-0.18, -0.08) and none is significantly posi
 **Gate change, loosening Q2:** "one hand edit moves F1 beyond noise" is recorded, not required; "edits differ beyond noise" is required.
 **Also.** The default response cache file is named after the weights the server reports (`runs/cache/llm-<port>-<weights>.sqlite`),
 because the served name `executor` now covered two models on the same port.
+
+## 2026-12-21: agents are edited round robin; blame becomes a later ablation (made by the user, on Claude's recommendation)
+
+**Decision.** B1 and every RL run pick the agent to edit round robin. Blame vs round robin is an ablation at Q6, on the best policy.
+The Q3 gate checks blame only on an injected Answerer fault, after checking that the fault lowers F1 by at least 0.05.
+**Why.** Blame could not be validated on all three agents: the 3B executor ignores harmful instructions for the Decomposer and the
+Selector. Absurd fault prompts were obeyed 0/8 (system role or task message); plausible harmful ones even raised F1 on 12 questions
+(0.41 -> 0.59, 0.61), while a verbose-answer Answerer fault lowered it (0.41 -> 0.20). Two Kaggle Q3 runs failed on faults that did not
+break the agent (docs/gates.md). Also a finding for the write-up: the 3B follows the task, not the prompt, when they disagree.

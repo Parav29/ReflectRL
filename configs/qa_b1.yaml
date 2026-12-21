@@ -1,5 +1,5 @@
 # B1, the no-RL baseline (plan.md): the optimization loop with the untrained editor (Qwen2.5-1.5B-Instruct, the RL starting point),
-# blame picks the agent. Executor Qwen2.5-3B on GPU 0 (decisions.md 2026-12-21); editor served as "editor" on GPU 1 (EDITOR_SERVE=1).
+# agents edited round robin. Executor Qwen2.5-3B on GPU 0 (decisions.md 2026-12-21); editor served as "editor" on GPU 1 (EDITOR_SERVE=1).
 name: qa-b1-untrained-editor
 seed: 0
 backend: vllm   # every reported arm runs on Kaggle's vLLM; qa_b1_mac.yaml is the Mac smoke run
@@ -16,9 +16,7 @@ optimize:
   budget: 2000        # rollouts (team runs), blame replays not counted; same for every arm
   feedback: 8
   reward_batch: 64    # paired SE of one edit's gain ~0.045 (Q2: per-question SD ~0.36)
-  choose: blame
-  blame_k: 2
-  blame: luck-corrected   # blame/qa.py since 2026-12-21; the first B1 (run b2b5a56320b9) used resample-only blame
+  choose: round_robin   # since 2026-12-21, as in the RL runs (decisions.md); earlier B1 runs b2b5a56320b9, ee00320475bb used blame
   workers: 128
 val:
   split: dev
