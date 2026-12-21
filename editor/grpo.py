@@ -143,8 +143,8 @@ def state_callback(steps: EditingSteps, out_dir: Path):
     class SaveState(TrainerCallback):
         def on_save(self, args, state, control, **kw):
             ckpt = out_dir / f"checkpoint-{state.global_step}"
-            if ckpt.is_dir():
-                steps.state.save(ckpt / "prompt_state.json")
+            if ckpt.is_dir():  # the loader has already built the next row, so save the steps trained, not the rows built
+                PromptState(steps.state.original, dict(steps.state.current), state.global_step).save(ckpt / "prompt_state.json")
 
     return SaveState()
 

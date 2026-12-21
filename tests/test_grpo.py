@@ -66,8 +66,8 @@ def test_trl_trains_checkpoints_and_resumes(tmp_path):
     t2, _ = build_trainer(cfg, FakeEnv(), PROBLEMS, tmp_path, state)
     t2.train(resume_from_checkpoint=str(tmp_path / "checkpoint-2"))
     logged = [json.loads(line)["step"] for line in (tmp_path / "steps.jsonl").read_text().splitlines()]
-    # run 1 trained steps 0-2 and saved at 2; the resume trains global steps 3-5. Every editing step logged once, in order, no gaps
-    assert logged == [0, 1, 2, 3, 4, 5], logged
+    # checkpoint-2 holds steps 0-1; run 1 went on to step 2, which the resume redoes (lost work, never a skipped step). 5 steps = 0..4
+    assert logged == [0, 1, 2, 2, 3, 4], logged
 
 
 @pytest.mark.parametrize("editor", [{"trainer": "rloo"}, {"loss_type": "dr_grpo", "scale_rewards": False},
