@@ -51,7 +51,7 @@ Negative results and failed gates are kept: `docs/gates.md`.
 | Q1 | Executor on the Mac (Ollama) and Kaggle (vLLM) | passed on both |
 | Q2 | Team, data, scoring; is there a learnable signal? | passed (after moving to the 3B) |
 | Q3 | Blame (which agent to edit) and B1 | passed; agents are edited in turn, blame is a Q6 ablation (the 3B ignores harmful Decomposer/Selector prompts, so blame is only testable on the Answerer) |
-| Q4 | RL plumbing: overfit 16 questions, kill and resume | running on Kaggle |
+| Q4 | RL plumbing: overfit 16 questions, kill and resume | passed: reward -0.47 -> -0.09 on the overfit set, resume loses no step |
 | Q5 | Policy bake-off P1-P6 | code ready for all six |
 | Q6-Q8 | Ablations, transfer, test set and write-up | not started |
 
