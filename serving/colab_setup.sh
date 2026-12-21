@@ -38,7 +38,10 @@ if ! curl -sf 127.0.0.1:8000/health >/dev/null; then
 fi
 curl -sf 127.0.0.1:8000/health >/dev/null && echo "executor ready"
 if [ "${EDITOR_SERVE:-0}" = 1 ] && ! curl -sf 127.0.0.1:8001/health >/dev/null; then
-  CUDA_VISIBLE_DEVICES=1 PORT=8001 SERVED_NAME=editor MAX_NUM_SEQS=64 EXECUTOR_MODEL="${EDITOR_MODEL:-Qwen/Qwen2.5-1.5B-Instruct}" \
-    EXTRA_ARGS="--dtype half --attention-backend TRITON_ATTN" setsid nohup bash serving/launch_executor.sh > "$LOG/editor.log" 2>&1 < /dev/null &
+  # EDITOR_LORA=<adapter dir>: serve the trained editor as "editor" (the base model is then "editor-base")
+  LORA=${EDITOR_LORA:+--enable-lora --max-lora-rank 64 --lora-modules editor=$EDITOR_LORA}
+  NAME=editor; [ -n "${EDITOR_LORA:-}" ] && NAME=editor-base
+  CUDA_VISIBLE_DEVICES=1 PORT=8001 SERVED_NAME=$NAME MAX_NUM_SEQS=64 EXECUTOR_MODEL="${EDITOR_MODEL:-Qwen/Qwen2.5-1.5B-Instruct}" \
+    EXTRA_ARGS="--dtype half --attention-backend TRITON_ATTN $LORA" setsid nohup bash serving/launch_executor.sh > "$LOG/editor.log" 2>&1 < /dev/null &
   for _ in $(seq 1 120); do curl -sf 127.0.0.1:8001/health >/dev/null && echo "editor ready" && break; sleep 10; done
 fi

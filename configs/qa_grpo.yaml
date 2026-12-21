@@ -1,0 +1,30 @@
+# P3 GRPO, the first real RL run (Q5, decisions.md 2026-12-21: one GRPO run before the other policies). Same setup as Q4's overfit run
+# except: all 4,405 training questions, 100 steps, lr 2e-5, reward batch 32 (Kaggle budget: ~2.5 min/step on one T4), prompt state
+# reset every 50 steps (plan.md). Agents edited round robin. Executor on GPU 0, editor trains on GPU 1.
+name: qa-grpo
+seed: 0
+executor:
+  model: Qwen/Qwen2.5-3B-Instruct
+  base_url: http://127.0.0.1:8000/v1
+editor:
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  load_in_4bit: true
+  fp16: true
+  gradient_checkpointing: true
+  lora_rank: 32
+  lora_alpha: 64
+  learning_rate: 2e-5
+  kl_coef: 0.02
+  loss_type: grpo
+  num_generations: 6
+  max_completion_length: 768
+  temperature: 1.0
+train:
+  steps: 100
+  save_steps: 10
+  feedback: 8
+  reward_batch: 32
+  reset_every: 50
+  workers: 128
+reward:
+  len_factor: 4.0

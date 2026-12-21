@@ -131,3 +131,11 @@ The Q3 gate checks blame only on an injected Answerer fault, after checking that
 Selector. Absurd fault prompts were obeyed 0/8 (system role or task message); plausible harmful ones even raised F1 on 12 questions
 (0.41 -> 0.59, 0.61), while a verbose-answer Answerer fault lowered it (0.41 -> 0.20). Two Kaggle Q3 runs failed on faults that did not
 break the agent (docs/gates.md). Also a finding for the write-up: the 3B follows the task, not the prompt, when they disagree.
+
+## 2026-12-21: one GRPO run before the other policies (made by the user, on Claude's recommendation)
+
+**Decision.** Q5 starts with P3 GRPO alone (configs/qa_grpo.yaml: 100 steps, reward batch 32, 6 edits per step, lr 2e-5, 1 seed),
+evaluated exactly like B1 (configs/qa_grpo_eval.yaml: same loop, budget 2,000, 300 dev questions; the LoRA served by vLLM as "editor").
+The other five policies run only after seeing it. **Why.** One policy is ~4.5 h of Kaggle T4; all six are ~27 h, nearly a week's free
+quota. If GRPO does not beat B1, that is learned for 4.5 h, and what to change is decided before the rest.
+**Known gap.** The editor trains on a 4-bit base and is served on the fp16 base; the small mismatch applies equally to every RL arm.

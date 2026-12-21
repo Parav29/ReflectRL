@@ -1,0 +1,26 @@
+# Evaluates P3 GRPO exactly as B1 (configs/qa_b1.yaml) evaluates the untrained editor: same loop, budget, batches and 300 dev
+# questions; only the editor differs. Serve with EDITOR_SERVE=1 EDITOR_LORA=<adapter>, which names the trained editor "editor".
+name: qa-grpo-eval
+seed: 0
+backend: vllm   # every reported arm runs on Kaggle's vLLM; qa_b1_mac.yaml is the Mac smoke run
+executor:
+  model: Qwen/Qwen2.5-3B-Instruct
+editor:
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  trained: true
+  adapter: runs/train/36cc8aee4977/checkpoint-100   # configs/qa_grpo.yaml; trained on a 4-bit base, served on the fp16 base
+  base_url: http://127.0.0.1:8001/v1
+  served_name: editor
+  temperature: 0.7
+  max_tokens: 1024
+optimize:
+  budget: 2000        # rollouts (team runs), blame replays not counted; same for every arm
+  feedback: 8
+  reward_batch: 64    # paired SE of one edit's gain ~0.045 (Q2: per-question SD ~0.36)
+  choose: round_robin   # since 2026-12-21, as in the RL runs (decisions.md); earlier B1 runs b2b5a56320b9, ee00320475bb used blame
+  workers: 128
+val:
+  split: dev
+  n: 300
+reward:
+  len_factor: 4.0     # QA base prompts are ~45 words; 1.5x would penalise any real edit
