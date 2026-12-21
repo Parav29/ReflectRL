@@ -9,6 +9,7 @@ The run is configs/qa_grpo_overfit.yaml; it writes runs/train/<run id>/.
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 import time
@@ -44,6 +45,7 @@ def overfit_config_uses_training_questions() -> str:
 def _train() -> list[dict]:
     """Train, kill the process once checkpoint-KILL_AFTER is saved, start it again, let it finish. Returns the step log."""
     cmd = [sys.executable, "-u", "-m", "editor.grpo", str(CONFIG)]
+    shutil.rmtree(_out(), ignore_errors=True)  # a state restored from an earlier job would otherwise be resumed, not retrained
     log = open(ROOT / "runs" / "q4_train.log", "a")
     p = subprocess.Popen(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
     ckpt = _out() / f"checkpoint-{KILL_AFTER}" / "prompt_state.json"
