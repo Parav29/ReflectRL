@@ -16,9 +16,10 @@ $(VENV)/.stamp: requirements-dev.txt
 	$(BIN)/pip install -q -r requirements-dev.txt
 	touch $@
 
-# Old gates keep running: any gates/pN.py or gates/qN.py that exists must still pass its cheap checks.
+# Old gates keep running: every gate's cheap checks must still pass. P3 is left out: its APPS splits were never built, because the
+# MapCoder build was dropped before P3 passed (decisions.md, 2026-12-20).
 gates-cheap: setup
-	@for g in gates/p*.py gates/q*.py; do \
+	@for g in gates/p0.py gates/p1.py gates/p2.py gates/q*.py; do \
 		$(BIN)/python -m gates.$$(basename $$g .py) --cheap || exit 1; \
 	done
 
