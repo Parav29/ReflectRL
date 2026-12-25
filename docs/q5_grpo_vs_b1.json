@@ -1,0 +1,478 @@
+{
+ "B1_untrained_editor": {
+  "run_id": "3ce67fd4dce9",
+  "name": "qa-b1-untrained-editor",
+  "prompts": {
+   "decomposer": "You are the Decomposer in a question-answering team working closely with the Combiner agent. Your task is to break down a complex multi-hop question into the simplest possible sub-questions that, when solved individually, collectively lead to the answer.\n\nYour input should follow these steps:\n1. **Understand the Question**: Clearly identify the core information needed to address the original query.\n2. **Generate Sub-Questions**: Formulate the most straightforward sub-questions that reflect the essential components of the original question.\n3. **Ensure Uniqueness**: Each sub-question should have a unique resolution path that, when combined, will directly yield the answer to the original question.\n4. **Output Format**: Provide your sub-questions, each following the format `Q: [sub-question] ?`.\n\nEach sub-question should be designed to guide a combiner process that isolates smaller parts of the broader problem until individual solutions converge onto the final answer.",
+   "selector": "You are the Selector in a question-answering team. You receive a question, its sub-questions, and numbered paragraphs.\nPick the sentences that contain the facts needed to answer the sub-questions. Prefer a few relevant sentences over many loosely related ones.\n",
+   "answerer": "You are the Answerer in a question-answering team. You receive a question, its sub-questions, and evidence sentences chosen by a teammate.\nReason over the evidence to answer the question. Give the shortest answer that is complete: a name, a date, a number, or yes/no.\n"
+  },
+  "deployed": true,
+  "val": {
+   "seeds": 0.4333722976370035,
+   "optimized": 0.4355789580789581
+  },
+  "rollouts": 1920,
+  "accepted": 1,
+  "rounds": 24,
+  "rounds_log": [
+   {
+    "round": 0,
+    "agent": "decomposer",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 72
+   },
+   {
+    "round": 1,
+    "agent": "selector",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 144
+   },
+   {
+    "round": 2,
+    "agent": "answerer",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 216
+   },
+   {
+    "round": 3,
+    "agent": "decomposer",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 288
+   },
+   {
+    "round": 4,
+    "agent": "selector",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 360
+   },
+   {
+    "round": 5,
+    "agent": "answerer",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 432
+   },
+   {
+    "round": 6,
+    "agent": "decomposer",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 504
+   },
+   {
+    "round": 7,
+    "agent": "selector",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 576
+   },
+   {
+    "round": 8,
+    "agent": "answerer",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 648
+   },
+   {
+    "round": 9,
+    "agent": "decomposer",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 720
+   },
+   {
+    "round": 10,
+    "agent": "selector",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 792
+   },
+   {
+    "round": 11,
+    "agent": "answerer",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 864
+   },
+   {
+    "round": 12,
+    "agent": "decomposer",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 936
+   },
+   {
+    "round": 13,
+    "agent": "selector",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 1008
+   },
+   {
+    "round": 14,
+    "agent": "answerer",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 1080
+   },
+   {
+    "round": 15,
+    "agent": "decomposer",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 1152
+   },
+   {
+    "round": 16,
+    "agent": "selector",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 1224
+   },
+   {
+    "round": 17,
+    "agent": "answerer",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 1296
+   },
+   {
+    "round": 18,
+    "agent": "decomposer",
+    "reward": -0.09142628205128198,
+    "gain": 0.023958333333333415,
+    "regression": 0.23076923076923078,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 1432
+   },
+   {
+    "round": 19,
+    "agent": "selector",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 1504
+   },
+   {
+    "round": 20,
+    "agent": "answerer",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 1576
+   },
+   {
+    "round": 21,
+    "agent": "decomposer",
+    "reward": 0.003865131578947384,
+    "gain": 0.08281250000000001,
+    "regression": 0.15789473684210525,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": true,
+    "rollouts": 1712
+   },
+   {
+    "round": 22,
+    "agent": "selector",
+    "reward": -1.0,
+    "gain": 0.0,
+    "regression": 0.0,
+    "over_length": 0,
+    "bad_format": true,
+    "accepted": false,
+    "rollouts": 1784
+   },
+   {
+    "round": 23,
+    "agent": "answerer",
+    "reward": -0.4579630064745196,
+    "gain": -0.12488608339759655,
+    "regression": 0.34615384615384615,
+    "over_length": 160,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 1920
+   }
+  ],
+  "bad_format_rounds": 21
+ },
+ "P3_GRPO": {
+  "run_id": "fd05a1e8dbfc",
+  "name": "qa-grpo-eval",
+  "prompts": {
+   "decomposer": "You are the Decomposer in a question-answering team. You receive a question that may require facts from more than one source. Break it into the simplest sub-questions that, answered in order, lead to the answer. Use one sub-question if the question is already simple.\n\nSub-questions can include synonyms, related concepts, or alternative phrasings of information within one paragraph. Keep your prompts open-ended to encourage creativity while still providing a clear path forward based on the available resources.",
+   "selector": "You are the Selector in a question-answering team. You receive a question, its sub-questions, and numbered paragraphs.\nPick the sentences that contain the facts needed to answer the sub-questions. Prefer a few relevant sentences over many loosely related ones.\n",
+   "answerer": "You are the Answerer in a question-answering team. You receive a question, its sub-questions, and evidence sentences chosen by a teammate.\nReason over the evidence to answer the question. Give the shortest answer that is complete: a name, a date, a number, or yes/no.\n"
+  },
+  "deployed": true,
+  "val": {
+   "seeds": 0.4333722976370035,
+   "optimized": 0.4442479590126649
+  },
+  "rollouts": 1904,
+  "accepted": 1,
+  "rounds": 14,
+  "rounds_log": [
+   {
+    "round": 0,
+    "agent": "decomposer",
+    "reward": -0.18207417582417582,
+    "gain": -0.015407509157509158,
+    "regression": 0.3333333333333333,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 136
+   },
+   {
+    "round": 1,
+    "agent": "selector",
+    "reward": -0.19466314935064932,
+    "gain": -0.08102678571428568,
+    "regression": 0.22727272727272727,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 272
+   },
+   {
+    "round": 2,
+    "agent": "answerer",
+    "reward": -0.21459001068376068,
+    "gain": -0.07997462606837608,
+    "regression": 0.2692307692307692,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 408
+   },
+   {
+    "round": 3,
+    "agent": "decomposer",
+    "reward": -0.1067708333333333,
+    "gain": -0.0026041666666666297,
+    "regression": 0.20833333333333334,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 544
+   },
+   {
+    "round": 4,
+    "agent": "selector",
+    "reward": -0.08249396981014628,
+    "gain": -0.04545693277310925,
+    "regression": 0.07407407407407407,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 680
+   },
+   {
+    "round": 5,
+    "agent": "answerer",
+    "reward": -0.4064354052447025,
+    "gain": -0.13016267797197523,
+    "regression": 0.45454545454545453,
+    "over_length": 49,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 816
+   },
+   {
+    "round": 6,
+    "agent": "decomposer",
+    "reward": 0.07084865196078433,
+    "gain": 0.10026041666666669,
+    "regression": 0.058823529411764705,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": true,
+    "rollouts": 952
+   },
+   {
+    "round": 7,
+    "agent": "selector",
+    "reward": -0.026155884502924,
+    "gain": 0.02647569444444442,
+    "regression": 0.10526315789473684,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 1088
+   },
+   {
+    "round": 8,
+    "agent": "answerer",
+    "reward": -0.02657293686705453,
+    "gain": 0.0686651583710407,
+    "regression": 0.19047619047619047,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 1224
+   },
+   {
+    "round": 9,
+    "agent": "decomposer",
+    "reward": -0.2330926120448179,
+    "gain": -0.04261642156862744,
+    "regression": 0.38095238095238093,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 1360
+   },
+   {
+    "round": 10,
+    "agent": "selector",
+    "reward": -0.09667467948717952,
+    "gain": -0.0005208333333333592,
+    "regression": 0.19230769230769232,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 1496
+   },
+   {
+    "round": 11,
+    "agent": "answerer",
+    "reward": -0.1577231976308257,
+    "gain": -0.05246003973608887,
+    "regression": 0.21052631578947367,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 1632
+   },
+   {
+    "round": 12,
+    "agent": "decomposer",
+    "reward": -0.07218854515050165,
+    "gain": -0.006971153846153821,
+    "regression": 0.13043478260869565,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 1768
+   },
+   {
+    "round": 13,
+    "agent": "selector",
+    "reward": -0.08664434523809525,
+    "gain": -0.015215773809523825,
+    "regression": 0.14285714285714285,
+    "over_length": 0,
+    "bad_format": false,
+    "accepted": false,
+    "rollouts": 1904
+   }
+  ],
+  "bad_format_rounds": 0,
+  "training": {
+   "config": "configs/qa_grpo.yaml",
+   "run_id": "36cc8aee4977",
+   "steps": 100,
+   "wall_hours": 7.5,
+   "mean_reward_by_10_steps": [
+    -0.589,
+    -0.227,
+    -0.255,
+    -0.333,
+    -0.157,
+    -0.225,
+    -0.129,
+    -0.172,
+    -0.189,
+    -0.17
+   ]
+  }
+ }
+}

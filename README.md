@@ -37,6 +37,7 @@ All on 300 HotpotQA dev questions, Kaggle T4, temperature 0.
 | --- | --- |
 | B0, original prompts (3B executor) | F1 **0.433**, EM 0.343, supporting-sentence F1 0.428 |
 | B1, untrained editor, 2,000 rollouts, agents in turn | F1 0.433 -> **0.436**, 1 of 24 edits accepted |
+| P3 GRPO (100 steps), same loop and budget | F1 0.433 -> **0.444**, 1 of 14 edits accepted; 0 of 14 edits broken (B1: 21 of 24). Gap to B1 (+0.008) is within noise |
 | A prompt edit's footprint | changes 20-25% of answers, in both directions |
 | 1.5B executor | edits made no difference beyond noise: dropped for the 3B |
 | 3B executor, 9 hand/editor edits | edits differ beyond noise; the only significant ones are harmful (-0.18, -0.08) |
